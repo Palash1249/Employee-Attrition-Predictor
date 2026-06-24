@@ -2,6 +2,7 @@ import streamlit as st
 import pandas as pd
 import numpy as np
 import joblib
+import os
 
 st.set_page_config(page_title="Attrition AI", page_icon="🏢",
                    layout="wide", initial_sidebar_state="expanded")
@@ -98,12 +99,15 @@ with st.sidebar:
                 unsafe_allow_html=True)
 
 # ==================== LOAD MODEL ====================
+# Get the project ROOT (one level up from app/ folder)
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
 @st.cache_resource
 def load_artifacts():
-    model = joblib.load('../model/attrition_model.pkl')
-    scaler = joblib.load('../model/scaler.pkl')
-    encoders = joblib.load('../model/encoders.pkl')
-    feature_names = joblib.load('../model/feature_names.pkl')
+    model = joblib.load(os.path.join(BASE_DIR, 'model', 'attrition_model.pkl'))
+    scaler = joblib.load(os.path.join(BASE_DIR, 'model', 'scaler.pkl'))
+    encoders = joblib.load(os.path.join(BASE_DIR, 'model', 'encoders.pkl'))
+    feature_names = joblib.load(os.path.join(BASE_DIR, 'model', 'feature_names.pkl'))
     return model, scaler, encoders, feature_names
 
 model, scaler, encoders, feature_names = load_artifacts()
