@@ -90,7 +90,7 @@ pip install -r requirements.txt
 
 # 4. Launch the app (from project root)
 streamlit run app/app.py
-
+```
 
 👤 Author
 Palash Halder
