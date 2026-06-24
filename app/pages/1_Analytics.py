@@ -3,6 +3,7 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
+import os
 
 st.set_page_config(page_title="Analytics", page_icon="📊", layout="wide")
 
@@ -45,9 +46,13 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
+# pages/ is two levels deep → three dirnames to reach repo root
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 @st.cache_data
 def load_data():
-    df = pd.read_csv('../Dataset/WA_Fn-UseC_-HR-Employee-Attrition.csv')
+    csv_path = os.path.join(BASE_DIR, 'Dataset', 'WA_Fn-UseC_-HR-Employee-Attrition.csv')
+    df = pd.read_csv(csv_path)
     for c in df.select_dtypes(include='object').columns:
         df[c] = df[c].str.strip()
     return df
