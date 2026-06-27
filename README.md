@@ -2,6 +2,8 @@
 
 > An end-to-end Machine Learning project that predicts whether an employee is likely to leave a company, with an interactive web app and analytics dashboard.
 
+[Live Application Link - ]([https://www.linkedin.com/in/palashhalder07/](https://employee-attrition-predictor-palashhalder.streamlit.app/))
+
 ![Python](https://img.shields.io/badge/Python-3.9+-blue.svg)
 ![Streamlit](https://img.shields.io/badge/Streamlit-App-red.svg)
 ![ML](https://img.shields.io/badge/Machine%20Learning-Classification-green.svg)
